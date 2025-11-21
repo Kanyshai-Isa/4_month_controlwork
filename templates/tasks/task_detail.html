@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% load static %} 
+{% block content %}
+
+<div class="card" style="width: 18rem; margin-bottom: 20px;">
+    {% if task.image %}
+        <img src="{{ task.image.url }}" class="card-img-top" alt="...">
+    {% else %}
+        <img src="{% static 'general-img-landscape.png' %}" class="card-img-top" alt="...">
+    {% endif %}
+    <div class="card-body">
+        <h5 class="card-title">{{ task.title }}</h5>
+        <p class="card-text">{{ task.description }}</p>
+    </div>
+</div>
+
+{% endblock %}

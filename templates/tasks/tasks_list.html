@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% load static %}
+{% block content %}
+
+<form action="" method="get">
+  {{ form.as_p }} 
+  <p>
+    <button type="submit" class="btn btn-primary">Search</button>
+  </p>
+</form>
+
+{% for task in tasks %}
+<div class="card" style="width: 18rem; margin-bottom: 20px;">
+    {% if task.image %}
+        <img src="{{ task.image.url }}" class="card-img-top" alt="...">
+    {% else %}
+        <img src="{% static 'general-img-landscape.png' %}" class="card-img-top" alt="...">
+    {% endif %}
+    <div class="card-body">
+        <h5 class="card-title">{{ task.title }}</h5>
+        <p class="card-text">{{ task.description }}</p>
+        <a href="/tasks/{{ task.id }}/" class="btn btn-primary">View Task</a>
+    </div>
+</div>
+{% endfor %}
+
+<div style="display:flex;justify-content: center; margin-top: 20px; margin-bottom: 20px;">
+  {% for page in max_pages %}
+    <a href="/tasks/?page={{ page }}" class="btn btn-primary">{{ page }}</a>
+  {% endfor %}
+</div>
+
+{% endblock %}
